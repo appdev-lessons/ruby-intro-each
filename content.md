@@ -157,14 +157,14 @@ end
 
 ```ruby
 describe "Even words" do
-  it "should print nothing if the input is ['odd', 'numbers', 'squad']" do
-    replace_read_only_value(variable_name: "list_of_words", new_value: ["odd", "numbers", "squad"])
+  it "should print 'even team' if the input is ['odd', 'even', 'numbers', 'team']" do
+    replace_read_only_value(variable_name: "list_of_words", new_value: ["odd", "even", "numbers", "team"])
     output = run_codeblock
-    expect(output).to fuzzy_match("")
+    expect(output).to fuzzy_match("even team")
   end
 end
 ```
-{: .codeblock-test #even_words_test_2 for="even_words" title="Even words should print nothing if the input is ['odd', 'numbers', 'squad']" points="1"}
+{: .codeblock-test #even_words_test_2 for="even_words" title="Even words should print 'even team' if the input is ['odd', 'even', 'numbers', 'team']" points="1"}
 
 ### Letter count
 
