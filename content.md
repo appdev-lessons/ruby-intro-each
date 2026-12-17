@@ -68,7 +68,7 @@ end
 ```
 {: .codeblock #three_forms_each title="Three forms with each" points="1"}
 
-Click "Run" and verify that both programs do the same thing.
+Click "Run code" and verify that both programs do the same thing.
 
 Nice! `.each` has two clear benefits over using `.times`:
 
@@ -81,6 +81,10 @@ Nice! `.each` has two clear benefits over using `.times`:
 
      Then, **we just use that variable directly**, and we don't have to worry about accessing the array with `.at`.
 
+Here is what's in the box named `the_word` in each iteration:
+
+![The array words has three elements: "apple", "banana", and "orange". An arrow goes from each element down to a box named the_word. The box holds "apple" in the 1st iteration, "banana" in the 2nd, and "orange" in the 3rd.](assets/each-block-variable.png)
+
 <aside>
 I like to name the variables that contain arrays _plurally_ (e.g. `photos`), and block variables _singularly_ (e.g. `photo`) to make it clear to myself which is which: the list itself versus one element within the list. Whatever you do, don't name the block variable plurally; that's very confusing when you come back to your code later and have to make sense of it.
 </aside>
@@ -88,6 +92,8 @@ I like to name the variables that contain arrays _plurally_ (e.g. `photos`), and
 The hardest part, I think, is getting your head around the block variable; in this case, `|the_word|`. It takes some practice.
 
 Try to remember that it's just a name that _we make up_, and `.each` takes care of putting each element in that variable for us behind the scenes. I could have called it `zebra` if I wanted to; there's nothing special about the name of the variable; in particular, it doesn't have to match the name of the variable containing the array (`words`). Just try to pick something descriptive of an individual element in the list.
+
+Try it: in the code block above, change `the_word` to `zebra` everywhere it appears, and run the program again. The output is the same.
 
 ## Practice using each
 
@@ -120,11 +126,22 @@ describe "Spelling" do
   it "should print 'S' 'U' 'P' 'E' 'R' if the input is 'Super'" do
     replace_read_only_value(variable_name: "word", new_value: "Super")
     output = run_codeblock
-    expect(output).to fuzzy_match("S U P E R")
+    expect(output.delete('"')).to eq("S\nU\nP\nE\nR\n")
   end
 end
 ```
 {: .codeblock-test #spelling_test_1 for="spelling" title="Spelling should print 'S' 'U' 'P' 'E' 'R' if the input is 'Super'" points="1"}
+
+```ruby
+describe "Spelling" do
+  it "should print 'L' 'O' 'O' 'P' if the input is 'loop'" do
+    replace_read_only_value(variable_name: "word", new_value: "loop")
+    output = run_codeblock
+    expect(output.delete('"')).to eq("L\nO\nO\nP\n")
+  end
+end
+```
+{: .codeblock-test #spelling_test_2 for="spelling" title="Spelling should print 'L' 'O' 'O' 'P' if the input is 'loop'" points="1"}
 
 ### Even words
 
